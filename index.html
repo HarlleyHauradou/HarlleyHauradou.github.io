@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Harlley Hauradou — Física Médica & Dosimetria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página pessoal de Harlley Hauradou — Física Médica, Dosimetria Interna e Desenvolvimento de Software." />
+
+  <style>
+    /* ======== ESTILOS GERAIS ======== */
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #020617;
+      --card-bg: #020617;
+      --card-border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --danger: #f97373;
+      --radius-xl: 18px;
+      --radius-full: 999px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+      --transition: 180ms ease-out;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top left, #0b1120, #020617 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px 48px;
+    }
+
+    /* ======== CONTAINER PRINCIPAL ======== */
+    .page {
+      width: 100%;
+      max-width: 1080px;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.97), rgba(15, 23, 42, 0.86));
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: var(--shadow-soft);
+      padding: 32px 24px 28px;
+      backdrop-filter: blur(16px);
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 38px 40px 32px;
+      }
+    }
+
+    /* ======== HEADER / HERO ======== */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-main-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.16), rgba(15, 23, 42, 1));
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+    }
+
+    h1 {
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+      max-width: 560px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      border-radius: var(--radius-full);
+      padding: 3px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 11px;
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    /* ======== BOTÕES DE AÇÃO ======== */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .button-primary {
+      background: linear-gradient(120deg, var(--accent), #22c55e);
+      color: #0f172a;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.45);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 15px 40px rgba(56, 189, 248, 0.65);
+    }
+
+    .button-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .button-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .button-icon {
+      font-size: 15px;
+    }
+
+    /* ======== PAINEL LATERAL (RESUMO) ======== */
+    .hero-side {
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.13), rgba(15, 23, 42, 0.96));
+      padding: 16px 16px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-side-heading {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .hero-side-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-side-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+
+    .hero-side-item:last-child {
+      border-bottom: none;
+    }
+
+    .hero-side-label {
+      color: var(--text-muted);
+    }
+
+    .hero-side-value {
+      font-weight: 500;
+      font-family: var(--font-mono);
+    }
+
+    .hero-side-footnote {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ======== SEÇÕES ======== */
+    .sections {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .sections {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .section {
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 1), rgba(15, 23, 42, 0.85));
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(30, 64, 175, 0.5);
+      padding: 16px 16px 14px;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-pill {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .section-body {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .section-body p + p {
+      margin-top: 8px;
+    }
+
+    /* ======== LISTAS DE ITENS (PROJETOS / ARTIGOS) ======== */
+    .item-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      padding: 9px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(30, 64, 175, 0.8);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 1), rgba(15, 23, 42, 0.85));
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .item-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.85);
+      border-color: var(--accent);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 1), rgba(8, 47, 73, 0.9));
+    }
+
+    .item-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .item-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+
+    .item-desc {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .item-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ======== CONTATO / FOOTER ======== */
+    .contact {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(30, 64, 175, 0.7);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-pill {
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .contact-pill span {
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ===== HERO / CABEÇALHO ===== -->
+    <section class="hero">
+      <div>
+        <div class="hero-main-title">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <span>Física Médica & Software</span>
+          </div>
+        </div>
+
+        <h1>Harlley Hauradou</h1>
+
+        <p class="hero-subtitle">
+          Físico Médico e pesquisador em <strong>dosimetria interna personalizada</strong>, simulações
+          <strong>Monte Carlo</strong> e <strong>modelos de deep learning</strong> para mapas de dose em Medicina Nuclear.
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag">Dosimetria Interna</span>
+          <span class="tag">GATE · SIMIND · MCNP</span>
+          <span class="tag">3D Slicer</span>
+          <span class="tag">Deep Learning</span>
+        </div>
+
+        <div class="hero-actions">
+          <!-- Ajuste os links para seus repositórios / currículo -->
+          <a class="button button-primary" href="https://github.com/HarlleyHauradou" target="_blank" rel="noreferrer">
+            <span class="button-icon">★</span>
+            <span>Ver projetos no GitHub</span>
+          </a>
+
+          <a class="button button-ghost" href="#contato">
+            <span class="button-icon">✉️</span>
+            <span>Falar comigo</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Painel lateral com “snapshot” rápido -->
+      <aside class="hero-side">
+        <div class="hero-side-heading">Resumo rápido</div>
+        <div class="hero-side-title">O que eu faço hoje</div>
+
+        <div class="hero-side-item">
+          <span class="hero-side-label">Área</span>
+          <span class="hero-side-value">Medicina Nuclear</span>
+        </div>
+        <div class="hero-side-item">
+          <span class="hero-side-label">Foco</span>
+          <span class="hero-side-value">Dosimetria 3D</span>
+        </div>
+        <div class="hero-side-item">
+          <span class="hero-side-label">Ferramentas</span>
+          <span class="hero-side-value">Python · C++ · Slicer</span>
+        </div>
+        <div class="hero-side-item">
+          <span class="hero-side-label">Modo</span>
+          <span class="hero-side-value">Pesquisa & Produto</span>
+        </div>
+
+        <p class="hero-side-footnote">
+          Esta página reúne meus principais projetos, publicações e ferramentas em que estou trabalhando.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ===== SEÇÕES PRINCIPAIS ===== -->
+    <section class="sections">
+      <!-- SOBRE MIM -->
+      <article class="section">
+        <div class="section-title">
+          <span class="section-title-pill">Sobre mim</span>
+        </div>
+        <div class="section-body">
+          <p>
+            Sou físico médico com atuação em <strong>dosimetria interna personalizada</strong> para terapias
+            radionuclídicas, integrando simulações <strong>Monte Carlo</strong>, processamento de
+            <strong>imagens médicas</strong> (SPECT/CT) e <strong>inteligência artificial</strong>.
+          </p>
+          <p>
+            Trabalho no desenvolvimento de pipelines que conectam aquisição de imagem, reconstrução, segmentação,
+            simulação Monte Carlo e geração de <strong>mapas de dose em 3D</strong>, com foco em aplicações clínicas
+            e validação física.
+          </p>
+        </div>
+      </article>
+
+      <!-- PROJETOS EM DESTAQUE -->
+      <article class="section">
+        <div class="section-title">
+          <span class="section-title-pill">Projetos em destaque</span>
+        </div>
+        <div class="section-body">
+          <div class="item-list">
+
+            <!-- PROJETO 1 -->
+            <div class="item-card">
+              <div class="item-title-row">
+                <div class="item-title">Dosimagem3D</div>
+                <div class="item-badge">Software • Python · 3D Slicer</div>
+              </div>
+              <p class="item-desc">
+                Plataforma para planejamento de dose absorvida em terapias radionuclídicas, integrando SPECT/CT,
+                simulações Monte Carlo e mapas de dose voxel a voxel.
+              </p>
+              <div class="item-meta">
+                <span>Funcionalidades: reconstrução, segmentação, simulação, análise de dose.</span>
+              </div>
+            </div>
+
+            <!-- PROJETO 2 -->
+            <div class="item-card">
+              <div class="item-title-row">
+                <div class="item-title">Modelos de Deep Learning para mapas de dose</div>
+                <div class="item-badge">Pesquisa • UNet3D</div>
+              </div>
+              <p class="item-desc">
+                Rede neural convolucional 3D treinada para aproximar mapas de dose obtidos por Monte Carlo, reduzindo
+                o tempo de cálculo em cenários clínicos reais.
+              </p>
+              <div class="item-meta">
+                <span>Entradas: SPECT, CT, atividade administrada.</span>
+                <span class="dot"></span>
+                <span>Saída: mapa de taxa de dose 3D.</span>
+              </div>
+            </div>
+
+            <!-- PROJETO 3 (EXEMPLO EDITÁVEL) -->
+            <div class="item-card">
+              <div class="item-title-row">
+                <div class="item-title">GHOST — Gerador de Fantomas Voxelizados</div>
+                <div class="item-badge">Open Source</div>
+              </div>
+              <p class="item-desc">
+                Ferramenta para criar fantomas voxelizados a partir de imagens médicas, exportando diretamente para
+                códigos Monte Carlo (como MCNP), com foco em dosimetria interna.
+              </p>
+              <div class="item-meta">
+                <span>Pipeline: CT → Segmentação → Fantoma voxel → Simulação.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- PUBLICAÇÕES / APRESENTAÇÕES -->
+      <article class="section">
+        <div class="section-title">
+          <span class="section-title-pill">Publicações & Apresentações</span>
+        </div>
+        <div class="section-body">
+          <p>
+            Abaixo alguns trabalhos selecionados (coloque links reais quando tiver):
+          </p>
+          <div class="item-list" style="margin-top: 10px;">
+            <div class="item-card">
+              <div class="item-title-row">
+                <div class="item-title">Título do artigo 1</div>
+                <div class="item-badge">Artigo</div>
+              </div>
+              <p class="item-desc">
+                Breve descrição do artigo e do problema abordado. Ex.: metodologia para planejamento de dose
+                personalizada em terapias com <em>lutécio-177</em>.
+              </p>
+              <div class="item-meta">
+                <span>Ano: 2025</span>
+                <span class="dot"></span>
+                <span>Jornal / Conferência</span>
+                <span class="dot"></span>
+                <a href="#" target="_blank" rel="noreferrer">Link para o artigo</a>
+              </div>
+            </div>
+
+            <div class="item-card">
+              <div class="item-title-row">
+                <div class="item-title">Apresentação em congresso X</div>
+                <div class="item-badge">Apresentação</div>
+              </div>
+              <p class="item-desc">
+                Pôster ou apresentação oral sobre simulações Monte Carlo e validação de mapas de dose em cenário
+                clínico.
+              </p>
+              <div class="item-meta">
+                <span>Ano: 2024</span>
+                <span class="dot"></span>
+                <a href="#" target="_blank" rel="noreferrer">Slides / pôster (PDF)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STACK TÉCNICA -->
+      <article class="section">
+        <div class="section-title">
+          <span class="section-title-pill">Stack & Ferramentas</span>
+        </div>
+        <div class="section-body">
+          <p>Principais ferramentas que uso no dia a dia:</p>
+          <ul style="margin-top: 8px; padding-left: 18px;">
+            <li><strong>Programação:</strong> Python, C++, Qt, PySide, bibliotecas científicas (NumPy, PyTorch).</li>
+            <li><strong>Imagens médicas:</strong> 3D Slicer, ITK, VTK, SimpleITK, DICOM.</li>
+            <li><strong>Simulação:</strong> GATE, SIMIND, MCNP, GATE v10.</li>
+            <li><strong>IA:</strong> UNet3D, CNNs 3D, TorchIO para data augmentation.</li>
+            <li><strong>Dev:</strong> Git, GitHub, GitHub Actions, ambientes virtuais em Python.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== CONTATO / FOOTER ===== -->
+    <footer class="contact" id="contato">
+      <div>Aberto a colaborações em pesquisa, desenvolvimento de ferramentas e projetos em Física Médica.</div>
+      <div class="contact-links">
+        <!-- Ajuste os links abaixo com seus dados reais -->
+        <div class="contact-pill">
+          📧 <span>hhauradou@gmail.com</span>
+        </div>
+        <div class="contact-pill">
+          💼 <a href="https://www.linkedin.com/in/harlley-hauradou/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+        <div class="contact-pill">
+          🧪 <a href="https://github.com/HarlleyHauradou" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
